@@ -1,0 +1,17 @@
+# Compliance evaluation and a few SIMP refinement steps.
+# ATOMS itself is the nito/ submodule (NITO_Public), not a dependency listed here.
+# scikit-sparse has no linux/arm64 build. On Apple Silicon, use a linux/amd64 container.
+name: atoms-eval
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - numpy>=1.24,<3
+  - scipy>=1.10
+  - matplotlib>=3.7
+  - pyvista>=0.43
+  - tqdm>=4.65
+  # ATOMS solver.py calls cholmod.cholesky(K)(F). scikit-sparse 0.5 changed that API.
+  - scikit-sparse>=0.4.12,<0.5
+  - suitesparse
+  - pip
